@@ -3,21 +3,17 @@
 
 import Disclaimer from './disclaimer.mdx';
 import { Image } from 'astro:assets';
-import imageSilhouette from '../assets/logos/silhouette_stuttgart_long_blue.svg';
+import imageSilhouette from '../assets/logos/eurovis28_footer.svg';
 
 interface Props {
-  colorLightBlue: string;
-  colorMediumBlue: string;
-  colorAnthracite: string;
-  colorOrange: string;
   sourceFile?: string;
 }
-const { colorLightBlue, colorMediumBlue, colorAnthracite, colorOrange, sourceFile } = Astro.props;
+const { sourceFile } = Astro.props;
 ---
 
 <!-- CSS -------------------------------------------------------- -->
 <!-- Make it global to also have it applied to included components -->
-<style is:global define:vars={{ colorLightBlue, colorMediumBlue, colorAnthracite, colorOrange }}> 
+<style is:global>
 
     footer {
         display:                block;
@@ -25,19 +21,19 @@ const { colorLightBlue, colorMediumBlue, colorAnthracite, colorOrange, sourceFil
         position:               relative;
         margin:                 0;
         padding:                0;
-        background-color:       var(--colorMediumBlue);
+        background-color:       var(--color-primary);
         width:                  100%;
     }
 
     .disclaimer {
         font-size:              0.8rem;
-        color:                  white;
+        color:                  var(--color-dark);
         padding-bottom:         1rem;
         width:                  100%;
     }
 
     .disclaimer a {
-        color:                  white;
+        color:                  var(--color-dark);
     }
 
     .banner-image {
@@ -49,7 +45,7 @@ const { colorLightBlue, colorMediumBlue, colorAnthracite, colorOrange, sourceFil
         margin:                 0;
         padding:                0;
         margin-bottom:          -3px;
-        background-color:       white;
+        background-color:       var(--white);
     }
 
     .disclaimer-top {
@@ -61,7 +57,7 @@ const { colorLightBlue, colorMediumBlue, colorAnthracite, colorOrange, sourceFil
 
     .filling-element {
         flex: 1;
-        background-color:       white;
+        background-color:       var(--white);
     }
 
 /***** Additional options for Responsive Web Design *****/
@@ -76,7 +72,7 @@ const { colorLightBlue, colorMediumBlue, colorAnthracite, colorOrange, sourceFil
             <div class="filling-element"></div>
             <Image
                 src={imageSilhouette}
-                alt="Silhouette of Stuttgart"
+                alt="EuroVis 2028 footer"
                 class="banner-image"
             />
             <div class="filling-element"></div>

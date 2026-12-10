@@ -3,12 +3,8 @@
 
 interface Props {
   mobileCaption: string;
-  colorLightBlue: string;
-  colorMediumBlue: string;
-  colorAnthracite: string;
-  colorOrange: string;
 }
-const { mobileCaption, colorLightBlue, colorMediumBlue, colorAnthracite, colorOrange } = Astro.props;
+const { mobileCaption } = Astro.props;
 ---
 
 <!-- JAVA SCRIPT ------------------------------------------------ -->
@@ -60,7 +56,7 @@ const { mobileCaption, colorLightBlue, colorMediumBlue, colorAnthracite, colorOr
 
 
 <!-- CSS -------------------------------------------------------- -->
-<style define:vars={{ colorLightBlue, colorMediumBlue, colorAnthracite, colorOrange }}>
+<style>
 
     nav {
         display:                flex;
@@ -76,8 +72,8 @@ const { mobileCaption, colorLightBlue, colorMediumBlue, colorAnthracite, colorOr
         position:               relative;
         margin:                 0;
         width:                  100%;
-        color:                  white;        
-        background-color:       var(--colorMediumBlue);
+        color:                  var(--color-on-primary);        
+        background-color:       var(--color-primary);
     }
     
     .menu {
@@ -88,7 +84,7 @@ const { mobileCaption, colorLightBlue, colorMediumBlue, colorAnthracite, colorOr
 
     .menu button, .menu a {
         display:                block;        
-        color:                  white;
+        color:                  var(--color-on-primary);
         text-decoration:        none;
         transition-property:    color, background-color; 
         transition-duration:    0.25s;
@@ -98,14 +94,14 @@ const { mobileCaption, colorLightBlue, colorMediumBlue, colorAnthracite, colorOr
         text-transform:         uppercase; 
         font-family:            var(--font-roboto-condensed), system-ui, -apple-system, sans-serif;               
         border:                 none;
-        background-color:       var(--colorMediumBlue);
+        background-color:       var(--color-primary);
     }    
 
     .menu a:focus,
     .menu a.active, .menu button.active, /* . not : because added as class via JS*/
     .menu a:hover, .menu button:hover {
-        color:                  white;
-        background-color:       var(--colorLightBlue);
+        color:                  var(--color-on-primary);
+        background-color:       var(--color-highlight);
     }
 
     .submenu {
@@ -116,7 +112,7 @@ const { mobileCaption, colorLightBlue, colorMediumBlue, colorAnthracite, colorOr
         font-weight:            normal;     
         text-transform:         uppercase; 
         font-family:            var(--font-roboto-condensed), system-ui, -apple-system, sans-serif;
-        box-shadow:             0.15rem 0.15rem 0.5rem var(--colorAnthracite);
+        box-shadow:             0.15rem 0.15rem 0.5rem var(--color-shadow);
         position:               absolute;
         min-width:              14rem;
         z-index:                1000; /* Draw on top of everything else*/
@@ -124,8 +120,8 @@ const { mobileCaption, colorLightBlue, colorMediumBlue, colorAnthracite, colorOr
 
     .submenu a {
         display:                block;        
-        color:                  var(--colorMediumBlue);
-        background-color:       white;
+        color:                  var(--color-text);
+        background-color:       var(--white);
         text-decoration:        none;
         transition-property:    color, background-color; 
         transition-duration:    0.25s;
@@ -136,8 +132,8 @@ const { mobileCaption, colorLightBlue, colorMediumBlue, colorAnthracite, colorOr
     .submenu a:focus, 
     .submenu a.active,
     .submenu a.visited {
-        color:                  white;
-        background-color:       var(--colorLightBlue);
+        color:                  var(--color-on-primary);
+        background-color:       var(--color-highlight);
     }
 
     .menu-orga:hover .submenu-orga {
@@ -186,7 +182,7 @@ const { mobileCaption, colorLightBlue, colorMediumBlue, colorAnthracite, colorOr
         padding-bottom:         0.75rem;
         padding-right:          0.75rem;
         padding-left:           15vw;
-        background-color:       var(--colorMediumBlue);        
+        background-color:       var(--color-primary);        
         transition-property:    background-color; 
         transition-duration:    0.25s;        
     } 
@@ -194,7 +190,7 @@ const { mobileCaption, colorLightBlue, colorMediumBlue, colorAnthracite, colorOr
     .bar {
         width:                  2.5rem;
         height:                 0.4rem;
-        background-color:       white;              
+        background-color:       var(--color-on-primary);              
     }   
 
     .menuBackground { 
@@ -204,7 +200,7 @@ const { mobileCaption, colorLightBlue, colorMediumBlue, colorAnthracite, colorOr
         z-index:                1000 /* Draw on top of everything else*/;
         left:                   0;
         top:                    0;
-        background-color:       var(--colorMediumBlue);
+        background-color:       var(--color-primary);
         opacity:                0.9;
         overflow-x:             hidden; 
         transition:             0.25s;
@@ -221,7 +217,7 @@ const { mobileCaption, colorLightBlue, colorMediumBlue, colorAnthracite, colorOr
         padding:                0;            
         font-size:              4rem;
         text-decoration:        none;
-        color:                  white;
+        color:                  var(--color-on-primary);
     } 
 
     .menu {     
@@ -233,19 +229,19 @@ const { mobileCaption, colorLightBlue, colorMediumBlue, colorAnthracite, colorOr
     .menu a, .menu button { 
         width:                  100%;        
         text-align:             left;
-        background-color:       rgba(0, 0, 0, 0.0); /* var(--colorMediumBlue); with tranparency */
+        background-color:       rgba(0, 0, 0, 0.0); /* transparent */
     }    
 
     .submenu {     
         position:               relative;
         width:                  100%;
-        background-color:       rgba(255, 255, 255);
+        background-color:       var(--white);
         left:                    3rem;
     }        
 
     .title {
         display:                block;
-        color:                  white;
+        color:                  var(--color-on-primary);
         font-size:              1.5rem;
         font-weight:            normal;     
         text-transform:         uppercase; 

@@ -5,6 +5,8 @@ import Footer from "../components/footer.astro";
 import { SEO } from "astro-seo";
 import { Font } from "astro:assets";
 
+import "../styles/global.css";
+
 interface Props {
   frontmatter: {
       title: string;
@@ -26,10 +28,6 @@ const sourceFile = suppliedSourceFile ?? (routePath === ""
         ? `src/pages/${routePath}.astro`
         : `src/pages/${routePath}.mdx`);
 
-const colorLightBlue   = "rgb(  0, 190, 255)";
-const colorMediumBlue  = "rgb(  0,  65, 145)";
-const colorAnthracite  = "rgb( 62,  68,  76)";
-const colorOrange      = "rgb(239, 152,   0)";
 ---
 
 <!-- HTML ------------------------------------------------------- -->
@@ -79,114 +77,14 @@ const colorOrange      = "rgb(239, 152,   0)";
 	</head>
 	<body>
 
-        <Header 
-            mobileCaption={parent} 
-            colorLightBlue={colorLightBlue}
-            colorMediumBlue={colorMediumBlue}
-            colorAnthracite={colorAnthracite}
-            colorOrange={colorOrange}
-        />
+        <Header mobileCaption={parent} />
 
         <div class="content">
             <slot /> <!-- Content of the page -->
         </div>
 
-        <Footer 
-            colorLightBlue={colorLightBlue}
-            colorMediumBlue={colorMediumBlue}
-            colorAnthracite={colorAnthracite}
-            colorOrange={colorOrange}
-            sourceFile={sourceFile}
-        />
+        <Footer sourceFile={sourceFile} />
     
 	</body>
 </html>
 
-<!-- CSS -------------------------------------------------------- -->
-<style is:global define:vars={{ colorLightBlue, colorMediumBlue, colorAnthracite, colorOrange }}>
-
-    body {
-        color:              var(--colorMediumBlue);
-        min-height:         100vh; /* % of viewport height */ 
-        font-size:          normal; 
-        padding:            0;
-        margin:             0;
-        display:            grid;
-        grid-template-rows: auto 1fr auto;
-        font-family:        var(--font-roboto-regular), system-ui, -apple-system, sans-serif; 
-    }
-
-    header {
-        min-height:         1rem;
-    }
-
-    footer {
-        min-height:         1rem;
-    }
-
-    h1 {
-        font-weight:        normal;
-        font-family:        var(--font-roboto-bold), system-ui, -apple-system, sans-serif; 
-    }
-
-    h2 {
-        font-weight:        normal;
-        font-family:        var(--font-roboto-medium), system-ui, -apple-system, sans-serif; 
-    }
-
-    h3 {
-        font-weight:        normal;
-        font-family:        var(--font-roboto-medium), system-ui, -apple-system, sans-serif; 
-    }
-
-    a {
-        color:              var(--colorLightBlue);
-    }
-
-    a:visited {
-        color:              var(--colorOrange)
-    }
-
-    a:hover {
-        color:              var(--colorOrange);
-    }
-
-    hr  {
-        color :             var(--colorMediumBlue);
-        background-color :  var(--colorMediumBlue);
-        border-color :      var(--colorMediumBlue);
-        width:              100%; 
-        border:             none;
-        height:             1px;
-    }
-
-    figcaption {
-        color:              var(--colorLightBlue);
-        text-align:         center;
-        font-family:        var(--font-roboto-condensed), system-ui, -apple-system, sans-serif; 
-        font-size:          small;
-    }
-
-    .content {
-        padding-left:       15vw;
-        padding-right:      15vw;
-        padding-top:        1vw;
-        padding-bottom:     5vw;
-        min-height:         400px; 
-    }
-
-    span.avoidwrap { 
-        display:            inline-block; 
-    }
-
-/***** Additional options for Responsive Web Design *****/
-
-@media screen and (max-width: 720px) {
-
-    .content {
-        padding-left:       10vw;
-        padding-right:      10vw;
-    }    
-}
-
-</style>

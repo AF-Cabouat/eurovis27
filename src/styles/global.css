@@ -1,0 +1,134 @@
+/* ==========================================================================
+   Global styles for the EuroVis 2027 website
+   Imported once in src/layouts/layout-main.astro, applies to every page.
+   ========================================================================== */
+
+
+/* ----- Colour palette ----------------------------------------------------
+   Raw palette values. Prefer the role variables below in component styles,
+   so that the colour scheme can be changed in one place.                  */
+
+:root {
+    /* Blues: the main colours (darkest to lightest) */
+    --blue-900:             #111b20;
+    --blue-700:             #223540;
+    --blue-500:             #436b80;
+    --blue-300:             #7fafca;
+    --blue-100:             #b1cfdf;
+
+    /* Purples: accent */
+    --purple-700:           #806e89;
+    --purple-400:           #b396be;
+    --purple-100:           #d8d0dd;
+
+    /* Sands: accent */
+    --sand-700:             #77674b;
+    --sand-400:             #e8cb91;
+    --sand-100:             #eae4d7;
+    --white:                #ffffff;
+    --black:                #000000;
+
+
+/* ----- Colour roles ------------------------------------------------------ */
+
+    --color-text:           var(--blue-700);   /* body text, headings      */
+    --color-primary:        var(--blue-300);   /* navigation bar, footer   */
+    --color-highlight:      var(--blue-500);   /* active / hovered menu    */
+    --color-dark:           var(--blue-900);   /* darkest text color    */
+    --color-link:           var(--blue-500);
+    --color-link-hover:     var(--purple-700);
+    --color-link-visited:   var(--purple-700);
+    --color-caption:        var(--blue-500);
+    --color-shadow:         var(--blue-900);
+    --color-on-primary:     var(--white);      /* text on primary/highlight */
+    --color-background:     var(--white);
+}
+
+
+/* ----- Base elements ----------------------------------------------------- */
+
+body {
+    color:              var(--color-text);
+    background-color:   var(--color-background);
+    min-height:         100vh; /* % of viewport height */
+    padding:            0;
+    margin:             0;
+    display:            grid;
+    grid-template-rows: auto 1fr auto;
+    font-family:        var(--font-roboto-regular), system-ui, -apple-system, sans-serif;
+}
+
+header {
+    min-height:         1rem;
+}
+
+footer {
+    min-height:         1rem;
+}
+
+h1 {
+    font-weight:        normal;
+    font-family:        var(--font-roboto-bold), system-ui, -apple-system, sans-serif;
+}
+
+h2 {
+    font-weight:        normal;
+    font-family:        var(--font-roboto-medium), system-ui, -apple-system, sans-serif;
+}
+
+h3 {
+    font-weight:        normal;
+    font-family:        var(--font-roboto-medium), system-ui, -apple-system, sans-serif;
+}
+
+a {
+    color:              var(--color-link);
+}
+
+a:visited {
+    color:              var(--color-link-visited);
+}
+
+a:hover {
+    color:              var(--color-link-hover);
+}
+
+hr {
+    background-color:   var(--color-text);
+    width:              100%;
+    border:             none;
+    height:             1px;
+}
+
+figcaption {
+    color:              var(--color-caption);
+    text-align:         center;
+    font-family:        var(--font-roboto-condensed), system-ui, -apple-system, sans-serif;
+    font-size:          small;
+}
+
+
+/* ----- Layout ------------------------------------------------------------ */
+
+.content {
+    padding-left:       15vw;
+    padding-right:      15vw;
+    padding-top:        1vw;
+    padding-bottom:     5vw;
+    min-height:         400px;
+}
+
+span.avoidwrap {
+    display:            inline-block;
+}
+
+
+/* ----- Responsive web design --------------------------------------------- */
+
+@media screen and (max-width: 720px) {
+
+    .content {
+        padding-left:   10vw;
+        padding-right:  10vw;
+    }
+}
