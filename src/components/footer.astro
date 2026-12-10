@@ -27,13 +27,15 @@ const { sourceFile } = Astro.props;
 
     .disclaimer {
         font-size:              0.8rem;
-        color:                  var(--color-dark);
+        color:                  var(--color-on-primary);
         padding-bottom:         1rem;
         width:                  100%;
     }
 
-    .disclaimer a {
-        color:                  var(--color-dark);
+    .disclaimer a,
+    .disclaimer a:visited,
+    .disclaimer a:hover {
+        color:                  var(--color-on-primary);
     }
 
     .banner-image {

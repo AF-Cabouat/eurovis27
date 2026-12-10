@@ -201,7 +201,7 @@ const { mobileCaption } = Astro.props;
         left:                   0;
         top:                    0;
         background-color:       var(--color-primary);
-        opacity:                0.9;
+        opacity:                0.95;
         overflow-x:             hidden; 
         transition:             0.25s;
         margin:                 0;
@@ -235,9 +235,14 @@ const { mobileCaption } = Astro.props;
     .submenu {     
         position:               relative;
         width:                  100%;
-        background-color:       var(--white);
+        background-color:       transparent;
+        box-shadow:             none;
         left:                    3rem;
-    }        
+    }
+
+    .submenu a {
+        color:                  var(--color-on-primary);
+    }
 
     .title {
         display:                block;
